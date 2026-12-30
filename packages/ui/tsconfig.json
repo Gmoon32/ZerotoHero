@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@zerotohero/shared": ["../shared/src/index.ts"],
+      "@zerotohero/shared/*": ["../shared/src/*"],
+      "@zerotohero/shared/platform": ["../shared/src/platform.ts"],
+      "@zerotohero/data": ["../data/src/index.ts"],
+      "@zerotohero/data/*": ["../data/src/*"]
+    }
+  },
+  "include": ["src"]
+}

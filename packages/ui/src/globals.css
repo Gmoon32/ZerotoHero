@@ -1,0 +1,370 @@
+@import 'tailwindcss';
+
+@theme {
+  --animate-flash-arrive: flash-arrive 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-flash-release-right: flash-release-right 0.3s
+    cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-flash-release-left: flash-release-left 0.3s
+    cubic-bezier(0.4, 0, 1, 1) forwards;
+  @keyframes flash-arrive {
+    from {
+      transform: translateY(10px) scale(0.985);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes flash-release-right {
+    from {
+      transform: translateX(0) rotate(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(24%) rotate(6deg);
+      opacity: 0;
+    }
+  }
+  @keyframes flash-release-left {
+    from {
+      transform: translateX(0) rotate(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(-24%) rotate(-6deg);
+      opacity: 0;
+    }
+  }
+  --animate-notebook-enter: notebook-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1)
+    both;
+  --animate-route-enter: route-enter 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-card-turn: card-turn 0.46s cubic-bezier(0.2, 0.9, 0.25, 1.04) both;
+  @keyframes notebook-enter {
+    from {
+      opacity: 0;
+      transform: translateY(24px) rotate(-9deg) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes route-enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes card-turn {
+    0% {
+      opacity: 0.25;
+      transform: perspective(900px) rotateX(-16deg) translateY(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: perspective(900px) rotateX(0) translateY(0);
+    }
+  }
+  --animate-desk-enter: desk-enter 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.04) both;
+  --animate-desk-shake: desk-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97)
+    both;
+  @keyframes desk-enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes desk-shake {
+    20%,
+    60% {
+      transform: translateX(-4px);
+    }
+    40%,
+    80% {
+      transform: translateX(4px);
+    }
+  }
+  /* Local font files include complete Vietnamese glyph coverage. */
+  --font-sans:
+    'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* ===== Bảng màu Quizlet Dark Mode (rootVars scraped thật) ===== */
+  /* gray scale */
+  --color-gray-100: #fffdf9;
+  --color-gray-200: #3c2b23;
+  --color-gray-300: #edeff4;
+  --color-gray-400: #675449;
+  --color-gray-500: #766459;
+  --color-gray-600: #b8a392;
+  --color-gray-700: #fffdf9;
+  --color-gray-800: #e6dbcf;
+  --color-gray-900: #eee5db;
+
+  /* twilight scale (accent) */
+  --color-twilight-100: #f0e2d4;
+  --color-twilight-200: #e8d6c3;
+  --color-twilight-300: #b3947d;
+  --color-twilight-400: #98715a;
+  --color-twilight-500: #73503c;
+  --color-twilight-600: #593b2c;
+  --color-twilight-700: #50382b;
+  --color-twilight-800: #432d23;
+  --color-twilight-900: #f6f1ea;
+
+  /* brand status colors */
+  --color-mint-500: #18ae79; /* Đã biết */
+  --color-sherbert-400: #ff983a; /* Đang học */
+  --color-sherbert-500: #cc4e00;
+  --color-sunset-400: #ffcd1f;
+  --color-lilac-400: #e372ff;
+  --color-sky-400: #51cfff;
+  --color-lemon-400: #ebff03;
+
+  /* error scale */
+  --color-error-100: #ff7873;
+  --color-error-200: #da4543;
+  --color-error-300: #b00020;
+
+  /* ===== Semantic aliases (Quizlet Dark Mode) ===== */
+  --color-quizlet: #73503c; /* twilight-500 */
+  --color-quizlet-dark: #593b2c; /* twilight-600 */
+  --color-canvas: #f6f1ea; /* twilight-900 — nền trang */
+  --color-surface: #fffdf9; /* gray-700 — card background */
+  --color-surface-hover: #b8a392; /* gray-600 — hover */
+  --color-ink: #3c2b23; /* gray-200 — chữ chính */
+  --color-ink-soft: #675449; /* gray-400 — chữ phụ */
+  --color-muted: #766459; /* gray-500 */
+  --color-faint: #b8a392; /* gray-600 */
+  --color-tinted: #eee5db; /* gray-900 */
+  --color-border: #b8a392; /* gray-600 — hairline */
+  --color-success: #18ae79; /* mint-500 — đúng */
+  --color-danger: #da4543; /* error-200 — sai */
+
+  /* Dải màu card set (8 màu từ palette thật) */
+  --color-set-blue: #73503c;
+  --color-set-orange: #ff983a;
+  --color-set-purple: #e372ff;
+  --color-set-pink: #ffcd1f;
+  --color-set-red: #da4543;
+  --color-set-teal: #18ae79;
+  --color-set-yellow: #ebff03;
+  --color-set-green: #51cfff;
+
+  /* Shadow — 1 lớp duy nhất của hệ thống */
+  --shadow-card: 0 4px 16px 0 rgba(0, 0, 0, 0.4);
+  --shadow-flashcard: 0 0.25rem 1rem 0 rgba(0, 0, 0, 0.4);
+
+  /* Hiệu ứng chuyển cảnh */
+  --animate-fade-in: fade-in 0.35s ease both;
+  --animate-shuffle-out: shuffle-out 0.5s ease forwards;
+  --animate-shuffle-out-left: shuffle-out-left 0.5s ease forwards;
+
+  /* Card feed trang chủ (quizlet.com/latest) — pop-in springy 0.2s */
+  --animate-pop-in: pop-in 0.2s cubic-bezier(0.35, 1.4, 0.25, 1) both;
+
+  /* Match ghép sai — jiggle 2 chu kỳ ±5° 300ms linear (đo từ quizlet.com thật) */
+  --animate-jiggle: jiggle 0.3s linear;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes jiggle {
+    0% {
+      transform: rotate(0deg);
+    }
+    12.5% {
+      transform: rotate(5deg);
+    }
+    25% {
+      transform: rotate(0deg);
+    }
+    37.5% {
+      transform: rotate(-5deg);
+    }
+    50% {
+      transform: rotate(0deg);
+    }
+    62.5% {
+      transform: rotate(5deg);
+    }
+    75% {
+      transform: rotate(0deg);
+    }
+    87.5% {
+      transform: rotate(-5deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes shuffle-out {
+    0% {
+      transform: scale(0.95) rotate(0deg);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1) rotate(-2deg);
+      opacity: 1;
+    }
+    75% {
+      transform: scale(1) rotate(0deg) translateX(125px);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1) rotate(0deg) translateX(125px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes shuffle-out-left {
+    0% {
+      transform: scale(0.95) rotate(0deg);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1) rotate(2deg);
+      opacity: 1;
+    }
+    75% {
+      transform: scale(1) rotate(0deg) translateX(-125px);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1) rotate(0deg) translateX(-125px);
+      opacity: 0;
+    }
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-family: var(--font-sans);
+    font-weight: 400; /* typography-body-weight */
+    line-height: 26px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700; /* typography-heading-weight */
+  }
+
+  ::selection {
+    background: #73503c;
+    color: #fff;
+  }
+}
+
+/* ===== Thẻ lật flashcards (CSS copy chuẩn Quizlet) ===== */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateX(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateX(180deg);
+}
+
+/* ===== Transition chuẩn AssemblyButton (đo trực tiếp từ quizlet.com) ===== */
+/* Nút chung: all 0.12s cubic-bezier(0.47, 0, 0.745, 0.715) */
+.qz-btn {
+  transition: all 0.12s cubic-bezier(0.47, 0, 0.745, 0.715);
+}
+
+/* Đáp án Learn/Test: nền chậm 0.4s ease, viền nhanh 0.12s, press spring 0.25s */
+.qz-answer {
+  transition:
+    background-color 0.4s ease,
+    border-color 0.12s cubic-bezier(0.47, 0, 0.745, 0.715),
+    transform 0.25s cubic-bezier(0.35, 1.4, 0.25, 1);
+}
+
+/* Modal: overlay fade 0.4s ease + panel fly-in 0.4s cubic-bezier(0.3, 0, 0.44, 1) */
+.qz-overlay {
+  animation: fade-in 0.4s ease both;
+}
+
+.qz-panel {
+  animation: qz-panel-in 0.4s cubic-bezier(0.3, 0, 0.44, 1) both;
+}
+
+@keyframes qz-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== Custom Scrollbar thanh mảnh cho dark mode ===== */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #b8a392 transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #b8a392;
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #98715a;
+}

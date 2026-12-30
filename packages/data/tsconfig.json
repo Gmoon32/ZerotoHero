@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "paths": {
+      "@zerotohero/shared": ["../shared/src/index.ts"],
+      "@zerotohero/shared/platform": ["../shared/src/platform.ts"]
+    }
+  },
+  "include": ["src"]
+}

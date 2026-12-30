@@ -1,0 +1,30 @@
+{
+  "name": "@zerotohero/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./update": {
+      "types": "./src/update.ts",
+      "default": "./src/update.ts"
+    },
+    "./platform": {
+      "types": "./src/platform.ts",
+      "default": "./src/platform.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

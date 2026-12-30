@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "node"],
+    "baseUrl": ".",
+    "paths": {
+      "@zerotohero/shared": ["../../packages/shared/src/index.ts"],
+      "@zerotohero/shared/*": ["../../packages/shared/src/*"],
+      "@zerotohero/shared/platform": ["../../packages/shared/src/platform.ts"],
+      "@zerotohero/data": ["../../packages/data/src/index.ts"],
+      "@zerotohero/data/*": ["../../packages/data/src/*"],
+      "@zerotohero/ui": ["../../packages/ui/src/index.ts"],
+      "@zerotohero/ui/*": ["../../packages/ui/src/*"]
+    }
+  },
+  "include": ["src", "capacitor.config.ts", "vite.config.ts", "index.html"]
+}

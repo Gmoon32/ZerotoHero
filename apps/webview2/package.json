@@ -1,0 +1,21 @@
+{
+  "name": "@zerotohero/webview2",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "build:native": "powershell -NoProfile -ExecutionPolicy Bypass -File build-native.ps1"
+  },
+  "dependencies": {
+    "@zerotohero/ui": "workspace:*",
+    "@zerotohero/data": "workspace:*",
+    "@zerotohero/shared": "workspace:*",
+    "@zerotohero/sync-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}

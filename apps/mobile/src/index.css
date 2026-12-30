@@ -1,0 +1,9 @@
+@import "tailwindcss";
+/* Tailwind v4 scanning — explicit sources because packages/ui lives outside Vite root (apps/mobile) */
+@source "../../../packages/ui/src/**/*.{ts,tsx,js,jsx,html}";
+@source "../../../packages/shared/src/**/*.{ts,tsx}";
+@source "../../../packages/data/src/**/*.{ts,tsx}";
+@source "./**/*.{ts,tsx,html}";
+
+/* Re-use exact UI theme + base (globals.css already imports tailwindcss itself, duplicate is safe) */
+@import "../../../packages/ui/src/globals.css";

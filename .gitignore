@@ -1,0 +1,106 @@
+node_modules/
+dist/
+*.log
+.vite/
+.agent/
+.env
+.env.local
+.DS_Store
+*.tsbuildinfo
+*.tgz
+
+# Temp and scraped research artifacts
+tmp/
+scraped-ui/
+quizlettest.html
+temp.md
+
+# Browser caches and user profiles
+.browsers/
+.quizlet_*/
+.playwright-*/
+
+# Generated executable outputs
+*.exe
+*.blockmap
+*.apk
+*.aab
+dist-android/
+dist-release/
+release/
+release-assets/
+SHA256SUMS.txt
+
+# Source tree JS/D.TS artifacts (if accidentally emitted)
+packages/*/src/*.js
+packages/*/src/*.js.map
+packages/*/src/*.d.ts
+packages/*/src/*.d.ts.map
+
+# Test screenshots
+scripts/*.png
+
+# Local Android Emulator data (project-local AVDs under .tooling are covered below)
+.android/
+/avd/
+*.avd/
+
+# Native SDK/build artifacts
+apps/webview2/.deps/
+apps/webview2/.build/
+apps/webview2/.staging/
+apps/webview2/.last-build.json*
+apps/webview2/release/
+.tooling/
+.venv/
+__pycache__/
+
+# Local development, retired clients and diagnostic material
+/AGENTS.md
+/AGENTS.override.md
+/apps/desktop/
+/scripts/probes/
+.codex/
+.codegraph/
+.agents/
+.idea/
+.vscode/
+*.local
+*.bak
+*.tmp
+*.zip
+*.7z
+*.dmp
+*.har
+*.trace
+coverage/
+playwright-report/
+test-results/
+
+# Credentials, Android signing, local stores and browser state
+.env.*
+!.env.example
+!.env.*.example
+.secrets/
+private/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.der
+*.dpapi
+**/keystore.properties
+**/local.properties
+google-services.json
+.gradle/
+*.db
+*.sqlite*
+session*.json
+cookies*.json
+storageState*.json
+sets.json
+preferences.json
+browser-profile/
+user-data/

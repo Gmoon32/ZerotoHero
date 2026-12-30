@@ -1,0 +1,39 @@
+{
+  "name": "zerotohero-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "build:android": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1",
+    "test:android": "pnpm exec tsx scripts/test-android-scraper.ts",
+    "dev:ui": "node node_modules/vite/bin/vite.js packages/ui",
+    "start": "node scripts/start-webview2.mjs",
+    "fetch": "node node_modules/tsx/dist/cli.mjs packages/data/src/cli.ts fetch",
+    "login": "node node_modules/tsx/dist/cli.mjs packages/data/src/cli.ts login",
+    "auth": "node node_modules/tsx/dist/cli.mjs packages/data/src/cli.ts login",
+    "auth:status": "node node_modules/tsx/dist/cli.mjs packages/data/src/cli.ts status",
+    "setup:browser": "node scripts/install-browser.mjs",
+    "postinstall": "node scripts/install-browser.mjs",
+    "build:webview2": "pnpm --filter @zerotohero/ui build && pnpm --filter @zerotohero/webview2 build",
+    "build:webview2:native": "pnpm build:webview2 && pnpm --filter @zerotohero/webview2 build:native",
+    "lint": "eslint packages/ui/src apps/webview2/src",
+    "start:webview2": "node scripts/start-webview2.mjs",
+    "setup:native": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-native.ps1",
+    "test:ui": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-ui.ps1",
+    "test:games": "node node_modules/tsx/dist/cli.mjs scripts/test-snake-engine.ts && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-python.ps1 scripts/test-mini-games.py",
+    "package:webview2": "pnpm build:webview2:native && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-python.ps1 scripts/package-webview2.py",
+    "test:native": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-python.ps1 scripts/test-native.py",
+    "test:update": "pnpm exec tsx scripts/test-auto-update.mjs",
+    "build:release": "pnpm package:webview2 && pnpm build:android"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.14.0",
+    "playwright": "^1.62.1",
+    "prettier": "^3.10.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.72.2"
+  },
+  "packageManager": "pnpm@11.8.0"
+}

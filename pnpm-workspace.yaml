@@ -1,0 +1,24 @@
+packages:
+  - apps/*
+  - '!apps/desktop'
+  - packages/*
+
+nodeLinker: hoisted
+
+allowBuilds:
+  esbuild: true
+
+# Security fixes for older transitive dependencies of the build tools.
+overrides:
+  'cross-spawn@>=7.0.0 <7.1.1': 7.1.2
+  'semver@>=6.0.0 <6.3.2': 6.3.2
+  'source-map-js@<1.2.2': 1.3.0
+  'brace-expansion@>=2.0.0 <2.1.7': 2.1.8
+  'tar@<8.2.1': 8.2.3
+  'glob@>=9.0.0 <14.0.6': 15.0.16
+  'semver@>=7.0.0 <7.8.6': 7.8.6
+  'minimatch@>=7.0.0 <11.0.8': 11.0.31
+
+# Capacitor 6 imports a default export removed by tar 8.
+patchedDependencies:
+  '@capacitor/cli@6.2.1': patches/capacitor-cli-tar.patch

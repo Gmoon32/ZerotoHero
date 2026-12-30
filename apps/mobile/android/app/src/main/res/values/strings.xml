@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ZerotoHero</string>
+    <string name="quizlet_cancel">Huỷ</string>
+    <string name="quizlet_continue">Tiếp tục</string>
+    <string name="quizlet_dialog_title">Xác minh bảo mật Quizlet</string>
+    <string name="quizlet_dialog_guide">Nếu hiển thị thử thách bảo mật (Cloudflare / CAPTCHA), hãy thao tác trên màn hình bên dưới rồi nhấn Tiếp tục.</string>
+    <string name="title_activity_main">ZerotoHero</string>
+    <string name="package_name">com.zerotohero.mobile</string>
+    <string name="custom_url_scheme">com.zerotohero.mobile</string>
+</resources>
